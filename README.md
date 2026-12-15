@@ -1,3 +1,5 @@
+▶ Ver funcionando: https://cauanicordeiro.github.io/local-turistico/
+
 # Local Turístico — Lençóis Maranhenses 🏖️
 
 Landing page de turismo sobre os Lençóis Maranhenses, criada como projeto prático do curso FullStack da Rocketseat.
