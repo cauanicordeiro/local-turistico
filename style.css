@@ -1,0 +1,247 @@
+/* Local Turístico — Lençóis Maranhenses
+   Identidade caucode_: verde musgo + amarelo. Sistema UX/UI:
+   grade de 8px, escala 32/24/20/16/14, camada tech sutil. */
+
+:root {
+  --fundo: #1e2619;
+  --superficie: #2a3521;
+  --borda: #3d4d2e;
+  --verde-suave: #a8c686;
+  --amarelo: #ffc93c;
+  --texto: #f6f1e3;
+  --texto-sobre-amarelo: #1e2619;
+  --raio-card: 16px;
+  --fonte: "Nunito", "Quicksand", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+/* ---------- Topo (camada tech: grade sutil + brilho radial) ---------- */
+.topo {
+  text-align: center;
+  padding: 48px 16px 40px;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255, 201, 60, 0.12), transparent),
+    linear-gradient(rgba(168, 198, 134, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 198, 134, 0.05) 1px, transparent 1px),
+    var(--fundo);
+  background-size: auto, 32px 32px, 32px 32px, auto;
+}
+
+.selo {
+  display: inline-block;
+  color: var(--verde-suave);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.topo h1 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.subtitulo {
+  color: var(--verde-suave);
+  font-size: 20px;
+  margin-top: 8px;
+}
+
+/* Chips de código (detalhe tech em mono) */
+.chips-codigo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  list-style: none;
+}
+
+.chips-codigo li {
+  font-family: var(--fonte-mono);
+  font-size: 14px;
+  color: var(--verde-suave);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 4px 12px;
+  background: rgba(42, 53, 33, 0.6);
+}
+
+.chips-codigo li.destaque {
+  background: linear-gradient(90deg, var(--amarelo), var(--verde-suave));
+  color: var(--texto-sobre-amarelo);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+/* ---------- Conteúdo ---------- */
+.conteudo {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  background: var(--amarelo);
+  border-radius: 999px;
+  margin-top: 8px;
+}
+
+.introducao p {
+  max-width: 46rem;
+}
+
+/* ---------- Imagem principal ---------- */
+.imagem-principal img {
+  border-radius: 20px;
+  border: 1px solid var(--borda);
+}
+
+.imagem-principal figcaption {
+  text-align: center;
+  color: var(--verde-suave);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* ---------- Destaques ---------- */
+.grade-destaques {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.card {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--verde-suave);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.card h3 {
+  font-size: 20px;
+  font-weight: 800;
+  padding: 16px 24px 0;
+}
+
+.card p {
+  padding: 8px 24px 24px;
+}
+
+/* ---------- Dicas ---------- */
+.dicas ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dicas li {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+  padding: 16px 24px;
+}
+
+.dicas strong {
+  color: var(--amarelo);
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  text-align: center;
+  padding: 32px 16px 40px;
+  border-top: 1px solid var(--borda);
+}
+
+.logo {
+  font-weight: 800;
+}
+
+.logo-cursor {
+  color: var(--amarelo);
+}
+
+.rodape-nota {
+  color: var(--verde-suave);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* ---------- Telas maiores ---------- */
+@media (min-width: 640px) {
+  .grade-destaques {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .grade-destaques {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .topo h1 {
+    font-size: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
